@@ -1,5 +1,6 @@
 plugins {
-    kotlin("jvm") version "2.2.21"
+    kotlin("jvm") version "2.4.21"
+    application
 }
 
 sourceSets {
@@ -10,6 +11,10 @@ sourceSets {
 
 tasks {
     wrapper {
-        gradleVersion = "9.2.1"
+        gradleVersion = "9.9.3"
+    }
+
+    named<JavaExec>("run") {
+        mainClass = project.findProperty("mainClass") as String? ?: "Day01Kt"
     }
 }
